@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+    <div class="book-rain-container">
+        <div class="falling-book" style="left: 10%; animation-delay: 0s;">📖</div>
+        <div class="falling-book" style="left: 30%; animation-delay: 2s;">📘</div>
+        <div class="falling-book" style="left: 55%; animation-delay: 4s;">📜</div>
+        <div class="falling-book" style="left: 80%; animation-delay: 1s;">📖</div>
+    </div>
+
+    <div class="login-container">
+        <h2>🔐 Admin Login</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="username" placeholder="Username" required>
+            
+            <div class="password-wrapper">
+                <input type="password" name="password" id="pass" placeholder="Password" required>
+                <span class="book-toggle" onclick="toggle()">📕</span>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <script>
+    function toggle() {
+        let x = document.getElementById("pass");
+        let icon = document.querySelector(".book-toggle");
+        if (x.type === "password") {
+            x.type = "text";
+            icon.innerHTML = "📖";
+        } else {
+            x.type = "password";
+            icon.innerHTML = "📕";
+        }
+    }
+    </script>
+</body>
+</html>

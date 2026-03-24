@@ -1,0 +1,317 @@
+/* ===== 1. Global Reset & Base ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #f0f9ff, #7dd3fc);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== 2. Book Rain Background ===== */
+.book-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.falling-book {
+    position: absolute;
+    top: -50px;
+    font-size: 2rem;
+    opacity: 0.15;
+    animation: rain 10s linear infinite;
+}
+
+@keyframes rain {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.2; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== 3. Navbar Styling ===== */
+nav {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 15px 35px;
+    margin: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    animation: fadeSlide 0.6s ease-out;
+}
+
+nav .logo {
+    color: #0369a1;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+nav a {
+    color: #075985;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a:hover {
+    color: #0284c7;
+    transform: translateY(-2px);
+}
+
+/* ===== 4. Global Forms & Search Bars ===== */
+form {
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 5;
+}
+
+form input {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #bae6fd;
+    width: 220px; /* Perfect professional search width */
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+form input:focus {
+    width: 260px; /* Dynamic expansion */
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
+    border-color: #38bdf8;
+}
+
+/* ===== 5. Login Page (Centering & Specific Styling) ===== */
+.login-body {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    width: 360px;
+    padding: 40px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(12, 74, 110, 0.15);
+    text-align: center;
+    z-index: 10;
+    animation: fadeSlide 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.login-container h2 {
+    margin-bottom: 30px;
+    color: #0369a1;
+    font-size: 1.8rem;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Force login inputs to be robust */
+.login-container input {
+    width: 100% !important;
+    padding: 14px;
+    font-size: 1rem;
+}
+
+/* Password Toggle Wrapper */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.book-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+}
+
+.book-toggle:hover {
+    transform: translateY(-50%) scale(1.2);
+}
+
+/* ===== 6. Perfect Button Sizes & Animations ===== */
+
+/* Standard Buttons (Search, Table Actions) */
+button, .btn {
+    padding: 10px 25px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    box-shadow: 10 4px 10px rgba(2, 132, 199, 0.2);
+}
+
+/* Login Button (Bigger & Centered) */
+.login-container button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+    background: linear-gradient(135deg, #0369a1, #0284c7);
+}
+
+button:active, .btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ===== 7. Tables (Home / Issued Books) ===== */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    margin-top: 10px;
+    animation: fadeSlide 0.9s ease;
+}
+
+th { 
+    background: #bae6fd; 
+    color: #0369a1; 
+    padding: 18px; 
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+td { 
+    padding: 15px; 
+    text-align: center; 
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    transition: background 0.2s ease;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== 8. Universal Animations ===== */
+@keyframes fadeSlide {
+    from { 
+        opacity: 0; 
+        transform: translateY(25px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+/* Target both the search button and the reset link/button */
+form button, 
+form .btn, 
+form a.btn-reset { 
+    /* 1. Force them to behave like blocks so they accept height/width */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 2. Set an exact height so they never differ */
+    height: 42px; 
+    min-width: 100px; /* Ensures 'Reset' and 'Search' have same base width */
+    
+    /* 3. Standardize padding and remove default underlines */
+    padding: 0 20px;
+    text-decoration: none !important; 
+    border-radius: 10px;
+    
+    /* 4. Ensure font styling is identical */
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    
+    /* 5. Keep your existing blue theme */
+    background: #0284c7;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect for both */
+form button:hover, 
+form .btn:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+}
+/* Update the form container to handle spacing between elements */
+form {
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 5;
+    display: flex;       /* Align items in a row */
+    align-items: center; /* Keep everything vertically centered */
+    gap: 12px;           /* Modern way to add space BETWEEN the input and buttons */
+}
+
+/* Move the Search Bar away from the left edge */
+form input {
+    margin-left: 20px;   /* Pushes the whole search group to the right */
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #bae6fd;
+    width: 220px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+/* Ensure the 'Available Books' title also aligns with the search bar */
+h2 {
+    margin-left: 20px;   /* Matches the input margin so they line up */
+    margin-bottom: 20px;
+    color: #0369a1;
+    position: relative;
+    z-index: 5;
+}
+.btn, a.btn {
+    text-decoration: none !important; /* Removes the underline */
+}

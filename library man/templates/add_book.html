@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<h2>Add New Book</h2>
+
+{% if exists %}
+<div class="login-container" style="width: 100%; background: rgba(255,255,255,0.8);">
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="title" value="{{ title }}">
+        <input type="hidden" name="author" value="{{ author }}">
+        <input type="hidden" name="quantity" value="{{ quantity }}">
+        <input type="hidden" name="confirm_add" value="1">
+        <p><b>{{ title }}</b> by <b>{{ author }}</b> exists. Add <b>{{ quantity }}</b> more to stock?</p>
+        <button type="submit">Yes, Update Stock</button>
+        <a href="{{ url_for('add_book') }}" class="btn return">Cancel</a>
+    </form>
+</div>
+{% else %}
+<form method="POST" onsubmit="return confirm('Add this book to inventory?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="text" name="title" placeholder="Book Title" required>
+    <input type="text" name="author" placeholder="Author" required>
+    <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+    <button type="submit">Add Book</button>
+</form>
+{% endif %}
+{% endblock %}

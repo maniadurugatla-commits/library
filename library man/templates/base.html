@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="book-rain-container">
+    <div class="falling-book" style="left: 5%;  animation-duration: 8s; animation-delay: 1s;">📖</div>
+    <div class="falling-book" style="left: 15%; animation-duration: 12s; animation-delay: 3s;">📘</div>
+    <div class="falling-book" style="left: 35%; animation-duration: 10s; animation-delay: 0s;">📙</div>
+    <div class="falling-book" style="left: 55%; animation-duration: 15s; animation-delay: 5s;">📗</div>
+    <div class="falling-book" style="left: 75%; animation-duration: 9s; animation-delay: 2s;">📜</div>
+    <div class="falling-book" style="left: 90%; animation-duration: 11s; animation-delay: 4s;">📚</div>
+</div>
+    <nav>
+        <div class="logo">📚 Library Management</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('add_book') }}">Add Book</a>
+            <a href="{{ url_for('issued_books') }}">Issued Records</a>
+            {% if session.get('user') %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

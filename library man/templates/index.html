@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<h2>Available Books</h2>
+
+<form method="GET">
+    <input type="text" name="search" placeholder="Search Title or Author" value="{{ request.args.get('search', '') }}">
+    <button type="submit">Search</button>
+    <a href="{{ url_for('index') }}" class="btn return">Reset</a>
+</form>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Quantity</th>
+        <th>Action</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.quantity }}</td>
+        <td>
+            {% if book.quantity > 0 %}
+                <a class="btn" href="{{ url_for('issue_book', book_id=book.id) }}">Issue</a>
+            {% else %}
+                <span style="color: gray;">Out of Stock</span>
+            {% endif %}
+            <a class="btn return" href="{{ url_for('delete_book', book_id=book.id) }}" 
+               onclick="return confirm('Delete this book permanently?');">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

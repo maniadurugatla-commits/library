@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<h2>Issue: {{ book.title }}</h2>
+<p style="color: white; margin-bottom: 15px;">Author: {{ book.author }} | Stock: {{ book.quantity }}</p>
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="text" name="student_name" placeholder="Student Name" required>
+    <button type="submit">Confirm Issue</button>
+    <a href="{{ url_for('index') }}" class="btn return">Cancel</a>
+</form>
+{% endblock %}
